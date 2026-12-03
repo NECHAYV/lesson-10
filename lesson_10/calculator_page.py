@@ -14,18 +14,22 @@ class CalculatorPage:
         self.screen_locator = (By.CSS_SELECTOR, ".screen")
 
     def open(self) -> None:
+        """Открыть страницу калькулятора."""
         self.driver.get(self.url)
 
     def set_delay(self, seconds: str) -> None:
+        """Установить задержку вычисления в секундах."""
         delay_field = self.driver.find_element(*self.delay_input)
         delay_field.clear()
         delay_field.send_keys(seconds)
 
     def click_button(self, label: str) -> None:
+        """Нажать кнопку калькулятора с указанной подписью."""
         xpath = f"//span[text()='{label}']"
         self.driver.find_element(By.XPATH, xpath).click()
 
     def get_result(self, timeout: int = 50) -> str:
+        """Дождаться результата 15 и вернуть текст экрана калькулятора."""
         wait = WebDriverWait(self.driver, timeout)
         wait.until(
             EC.text_to_be_present_in_element(
